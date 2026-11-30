@@ -15,168 +15,98 @@ However since they did not provide KiCAD design files and BOM for the production
 * There is a stackable 2x20 connector added to the board package that allows connecting the gpib4pi on top of a Raspberry Pi (in addition to Pi Zero that do not need extra offset)
 
 # Installation
-Raspberry Pi5 with 64 bit image https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2025-10-02/2025-10-01-raspios-trixie-arm64-lite.img.xz was used but other Pi variants e.g. Pi Zero should also work. Configure internet connectivity. Follow these steps (N.B. if you are using version older than bookworm use 4.3.5-lsi4 instead of 4.3.6-lsi8):
 
-```
-apt-get -y update
-apt-get -y upgrade
-```
-You might want to restart your device here if the upgrade installed a new kernel version so that it runs this version. This only matters for the last command calling module-assistant to rebuild the modules.
-```
-apt-get -y install git rsync
-git clone -b debian/4.3.6-lsi8 https://github.com/lightside-instruments/gpib-debian.git gpib
-rsync -rav gpib/ gpib_4.3.6
-rm -rf gpib_4.3.6/.git
-rm -rf gpib_4.3.6/debian
-tar -czvf gpib_4.3.6.orig.tar.gz gpib_4.3.6
-rm -rf gpib_4.3.6
+These steps build Linux-GPIB `4.3.7-lsi1` on 64-bit Raspberry Pi OS Trixie. The packages and the external GPIB modules were built on a Raspberry Pi 5 running `6.18.60+rpt-rpi-2712`. For Raspberry Pi OS releases older than Bookworm, see the [4.3.5-lsi4 branch](https://github.com/lightside-instruments/gpib-debian/tree/debian/4.3.5-lsi4).
 
-apt-get -y install devscripts
-apt-get -y install dh-python bison flex doxygen docbook-utils docbook-to-man tcl8.6-dev python3-all-dev python3-setuptools debhelper autotools-dev automake
+```sh
+sudo apt-get update
+sudo apt-get upgrade
+```
+
+If the upgrade installed a new kernel, reboot before installing its headers and building the modules.
+
+```sh
+sudo apt-get install git dpkg-dev debhelper dh-python autotools-dev automake \
+    bison flex bzip2 doxygen docbook-utils docbook-to-man perl \
+    python3-all-dev python3-setuptools
+git clone -b debian/4.3.7-lsi1 https://github.com/lightside-instruments/gpib-debian.git gpib
 cd gpib
-debuild -us -uc
+dpkg-buildpackage -b -us -uc
 cd ..
-ls -1 *.deb
-#gpib-modules-source_4.3.6-lsi8_all.deb
-#libgpib0_4.3.6-lsi8_armhf.deb
-#libgpib0-dbgsym_4.3.6-lsi8_armhf.deb
-#libgpib-bin_4.3.6-lsi8_armhf.deb
-#libgpib-bin-dbgsym_4.3.6-lsi8_armhf.deb
-#libgpib-dev_4.3.6-lsi8_armhf.deb
-#libgpib-doc_4.3.6-lsi8_all.deb
-#libgpib-perl_4.3.6-lsi8_armhf.deb
-#libgpib-perl-dbgsym_4.3.6-lsi8_armhf.deb
-#python3-gpib_4.3.6-lsi8_armhf.deb
-#python3-gpib-dbgsym_4.3.6-lsi8_armhf.deb
-
-dpkg -i *.deb
-
-apt-get install module-assistant
-
-module-assistant auto-install gpib-modules-source
+sudo apt install ./libgpib0_4.3.7-lsi1_arm64.deb \
+    ./libgpib-bin_4.3.7-lsi1_arm64.deb ./libgpib-dev_4.3.7-lsi1_arm64.deb \
+    ./python3-gpib_4.3.7-lsi1_arm64.deb
 ```
 
-You will need to create the configuration file. This is the configuration file created for my setup:
+Use your local release checkout for the build if the branch has yet to be published. On other architectures, replace `arm64` with the output of `dpkg --print-architecture`.
 
-[/usr/etc/gpib.conf](gpib.conf):
+Check whether the running kernel already supplies the GPIO driver.
 
+```sh
+sudo modinfo gpib_bitbang
 ```
-root@raspberrypi:~# cat /usr/etc/gpib.conf 
-interface {
-	minor = 0			/* board index, minor = 0 uses /dev/gpib0, minor = 1 uses /dev/gpib1, etc. */
-	board_type = "gpib_bitbang"	/* name of the driver */
-	name = "gpib0"	/* optional name, allows you to get a board descriptor using ibfind() */
-	pad = 0				/* primary address of interface             */
-	sad = 0				/* secondary address of interface           */
-	timeout = T3s			/* timeout for commands */
 
-	eos = 0x0d	/* EOS Byte, 0xa is newline and 0xd is carriage return */
-	set-reos = yes	/* Terminate read if EOS */
-	set-bin = no	/* Compare EOS 8-bit */
-	set-xeos = no	/* Assert EOI whenever EOS byte is sent */
-	set-eot = yes	/* Assert EOI with last byte on writes */
+If the module is missing, as on Raspberry Pi OS kernel `6.18.60+rpt-rpi-2712`, build the external modules against the running kernel's headers.
 
-/* settings for boards that lack plug-n-play capability */
-	base = 0	/* Base io ADDRESS                  */
-	irq  = 0	/* Interrupt request level */
-	dma  = 0	/* DMA channel (zero disables)      */
-
-	master = yes	/* interface board is system controller */
-}
-
-device {
-	minor = 0
-        name = "digital-oscilloscope-yokogawa-dl1540l"
-        pad = 1
-        sad = 0
-
-        eos = 0x0a
-        set-reos = no
-        set-bin = no
-}
-device {
-	minor = 0
-        name = "dc-power-supply-agilent-e3647a"
-        pad = 2
-        sad = 0
-
-        eos = 0x0a
-        set-reos = no
-        set-bin = no
-}
-device {
-	minor = 0
-        name = "relay-actuator-hp-59306a"
-        pad = 3
-        sad = 0
-
-        eos = 0x0a
-        set-reos = no
-        set-bin = no
-}
+```sh
+sudo apt install module-assistant "linux-headers-$(uname -r)" \
+    ./gpib-modules-source_4.3.7-lsi1_all.deb
+sudo module-assistant auto-install gpib-modules-source
 ```
+
+Edit `/etc/gpib.conf` using the included [example configuration](gpib.conf). Set `board_type = "gpib_bitbang"` and adjust the instrument addresses to match your setup. The examples use address 1 for the oscilloscope, 2 for the power supply, and 3 for the relay actuator.
 
 This is the corresponding test setup:
 ![Test Setup](test-setup.png)
 
-Before loading the module find the gpio offset (this is a recent change which hopefully will not be necessary):
+Load the driver and configure the board.
 
-```
-root@raspberrypi:~# cat /sys/kernel/debug/gpio
-...
-gpiochip0: GPIOs 571-624, parent: platform/1f000d0000.gpio, pinctrl-rp1:
- gpio-571 (ID_SDA              )
- gpio-572 (ID_SCL              )
- gpio-573 (GPIO2               )
- gpio-574 (GPIO3               )
- gpio-575 (GPIO4               |gpib                ) in  hi 
- gpio-576 (GPIO5               |gpib                ) out hi
-...
-```
-In this case the offset is 571 and you need to pass it as gpio_offset=571 parameter when loading the module.
-
-Now you can load the module and load the configuration:
-
-```
-modprobe gpib_bitbang gpio_offset=571
-gpib_config
+```sh
+sudo modprobe gpib_bitbang
+sudo gpib_config
 ```
 
-* if you are using the older gpib4pi-1.1 board add the board_id kernel module parameter pin_map=gpib4pi-1.1 value e.g. modprobe gpib_bitbang pin_map=gpib4pi-1.1 gpio_offset=512
-At this point you can either use the ibtest and ibterm standard tools or write your own programs.
+For a gpib4pi 1.1 board, use `sudo modprobe gpib_bitbang pin_map=gpib4pi-1.1` in place of the first command. The 4.3.7 driver uses GPIO descriptors. Remove any `gpio_offset` option from older module-loading commands or `modprobe.d` files.
+
+You can use `ibtest` or `ibterm` to check communication with an attached instrument.
 
 # Writing
 [gpibtest.py](gpibtest.py):
 
 ```python
+import time
+
 import gpib
 
-con=gpib.dev(0,3)
-
-gpib.write(con,'A1B23456')
+con = gpib.dev(0, 3)
+gpib.write(con, 'A1B23456')
+time.sleep(1)
+gpib.write(con, 'B123456')
 ```
 
 Running:
 
 ```
-python gpibtest.py
+python3 gpibtest.py
 ```
 
-This connects channel A1 to C1 of the classic HP 59306A Relay Actuator while the remaining C channels are connected to their B counterpart.
+This connects A1 to C1 on the HP 59306A relay actuator for one second, then switches all six channels back to B.
 Same in C.
 
 [gpibtest.c](gpibtest.c):
 
 ```C
+#include <unistd.h>
 #include <gpib/ib.h>
 
-int main() {
-    int dev;
+int main(void)
+{
+    int dev = ibdev(0, 3, 0, T3s, 0, 0);
 
-    dev=ibdev(0,3,0,T3s,0,0);
-    ibwrt(dev,"A1B23456",8);
+    ibwrt(dev, "A1B23456", 8);
     sleep(1);
-    ibwrt(dev,"B123456",8);
+    ibwrt(dev, "B123456", 7);
+    return 0;
 }
 ```
 
@@ -209,11 +139,10 @@ while(i<10):
 ```
 
 # Diode characterization example
-For a more complex example we convert  the Diode characterization example from the Keysight E364xA Dual Output DC Power Supplies User’s and Service Guide  to Python -
+For a more complex example we convert  the Diode characterization example from the [Keysight E364xA Dual Output DC Power Supplies User’s and Service Guide](https://www.keysight.com/zz/en/assets/9018-01166/user-manuals/9018-01166.pdf)  to Python -
 [diode.py](diode.py):
 
 ```python
-
 import gpib
 import time
 
@@ -257,7 +186,7 @@ gpib.write(con,'Output off\n') # Turn output off
 Running the program:
 
 ```
-pi@raspberrypi:~ $ sudo python diode.py 
+pi@raspberrypi:~ $ sudo python3 diode.py
 Instrument identification string:
     Agilent Technologies,E3647A,0,1.7-5.0-1.0
 
@@ -364,8 +293,8 @@ read_waveform(4)
 # Other features tested
 Event notification using SRQ events were also tested and work. There was a known problem in earlier versions which are solved in 4.3.6-lsi7 version of the linux-gpib packages.
 
-#Network access
-Check the Wireless LAN/GPIB gateway with open-source hardware article if you want to start vxi11 server with this setup and run your testcases on any machine with network connectivity to the board.
+# Network access
+Check the [Wireless LAN/GPIB gateway with open-source hardware article](https://www.hackster.io/lightside-instruments/wireless-lan-gpib-gateway-with-open-source-hardware-6e0af8) if you want to start vxi11 server with this setup and run your testcases on any machine with network connectivity to the board.
 
-#History
+# History
 We have made available a git repository (https://github.com/lightside-instruments/docs/tree/gpib4pi-guide) where we maintain a markdown version of this document.

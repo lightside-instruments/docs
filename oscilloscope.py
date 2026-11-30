@@ -39,7 +39,7 @@ def read_waveform(trace) :
         reply=cmd(con, "WAVeform:SEND?\n")
         print(reply)
 
-con=gpib.dev(0,3)
+con=gpib.dev(0,1)
 
 #gpib.write(con, '*RST\n')
 reply=cmd(con, '*IDN?\n')

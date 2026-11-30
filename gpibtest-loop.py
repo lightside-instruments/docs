@@ -1,7 +1,7 @@
 import gpib
 import time
 
-con=gpib.dev(0,1)
+con=gpib.dev(0,3)
 
 gpib.write(con,'B123456')
 i=0

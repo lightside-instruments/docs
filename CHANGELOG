@@ -1,3 +1,14 @@
+gpib4pi-guide (2.6) trixie; urgency=medium
+
+  * Update the Raspberry Pi OS Trixie arm64 build and installation
+    instructions for Linux-GPIB 4.3.7-lsi1 and /etc/gpib.conf.
+  * Explain when to build external kernel modules and how to load the
+    GPIO driver without gpio_offset, including the gpib4pi 1.1 pin map.
+  * Align the example GPIB addresses with the Hackster article and restore
+    the relay reset step in the Python and C examples.
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Mon, 30 Nov 2026 14:57:52 +0100
+
 gpib4pi-guide (2.5) trixie; urgency=medium
 
   * Update for trixie with 4.3.6-lsi8 version of the debian package
