@@ -12,11 +12,15 @@ figure{margin:0;position:relative;background:#233746;aspect-ratio:3/4}
 img,svg{position:absolute;width:100%;height:100%;inset:0}
 path{fill:none;stroke:#13ffec;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 2px #000)}
 #inferred{stroke:#ffbf43;stroke-dasharray:12 8}
+#labels text{font:bold 25px system-ui;paint-order:stroke;stroke:#12202b;stroke-width:7;stroke-linejoin:round;fill:white}
+#labels line{stroke:#12202b;stroke-width:2}
 </style>
 <h1>Siemens EQ.6 series 300 · PCB outline</h1>
 <p>Component side, 7 October 2026. <b style="color:#13ffec">Solid cyan</b> follows visible edges.
 <b style="color:#ffbf43">Dashed amber</b> estimates the perimeter behind components. <a href="board-outline.pdf">Printable outline and 3× details</a></p>
+<p>Read down each side. R1 starts with X5 (two pads), then a gap and X1 (six pads). The last left label, X21, is tentative. These are physical locations only.</p>
 <div class="controls">
+<label><input type="checkbox" checked onchange="document.querySelector('#labels').style.opacity=+this.checked"> Labels</label>
 <label><input type="checkbox" checked onchange="document.querySelector('img').style.opacity=+this.checked"> Photo</label>
 <label><input type="checkbox" checked onchange="document.querySelector('#edge').style.opacity=+this.checked"> Outline</label>
 <label><input type="checkbox" checked onchange="document.querySelector('#inferred').style.opacity=+this.checked"> Estimated edges</label>
@@ -37,12 +41,18 @@ L797 841 759 840 759 858 796 859 795 927 757 926 756 954 794 955 794 1006 754 10
 <g id="holes" fill="none" stroke="#ff3781" stroke-width="2.3">
 <circle cx="749" cy="89" r="10.5"/><circle cx="764" cy="1069" r="10"/><circle cx="763" cy="1107" r="10"/>
 </g>
+<g id="labels">
+<line x1="424" y1="1454" x2="496" y2="1417"/>
+<text x="415" y="1463" text-anchor="end">X17</text>
+<line x1="620" y1="1462" x2="620" y2="1435"/>
+<text x="620" y="1490" text-anchor="middle">X13</text>
+</g>
 </svg>
 </figure>
 <p>Photo perspective is preserved. The heatsink and connector bodies project beyond the PCB. Small keying slots, corner radii and holes need separate measurements. This trace has no millimetre scale.</p>
 <p><a href="images/20261007_130528.png">Cable connections before removal</a></p>
 <script>
-const groups = /* begin groups */[["T", 675, 16.3, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]]], ["L1", 103, 15, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["L2", 173, 15.6, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0]]], ["L3", 244, 16.1, [["pad", 0.0], ["pad", 5.0], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 15.0]]], ["L4", 381, 16.4, [["pad", 0.0], ["pad", 2.5]]], ["L5", 445, 16.5, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5]]], ["R1", 95, 15.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 12.5], ["pad", 15.0], ["pad", 17.5], ["pad", 20.0]]], ["R2", 262, 16.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]]], ["R3", 361, 16.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["R4", 443, 16.8, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5], ["slot", 8.75], ["pad", 10.0]]], ["R5", 565, 17.3, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["R6", 771, 18.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5]]], ["R7", 873, 18.7, [["pad", 0.0], ["pad", 2.5], ["slot", 3.75], ["pad", 5.0]]], ["R8", 960, 19.0, [["pad", 0.0], ["pad", 5.0]]], ["R9", 1050, 19.1, [["pad", 0.0], ["pad", 5.0], ["pad", 10.0]]]]/* end groups */;
+const groups = /* begin groups */[["T", 675, 16.3, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]], "X15"], ["L1", 103, 15, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]], "X2"], ["L2", 173, 15.6, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0]], "X19"], ["L3", 244, 16.1, [["pad", 0.0], ["pad", 5.0], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 15.0]], "X9"], ["L4", 381, 16.4, [["pad", 0.0], ["pad", 2.5]], "X14"], ["L5", 445, 16.5, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5]], "X21?"], ["R1", 95, 15.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 12.5], ["pad", 15.0], ["pad", 17.5], ["pad", 20.0]], "X5 + X1"], ["R2", 262, 16.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]], "X16"], ["R3", 361, 16.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]], "X4"], ["R4", 443, 16.8, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5], ["slot", 8.75], ["pad", 10.0]], "X6"], ["R5", 565, 17.3, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]], "X8"], ["R6", 771, 18.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5]], "X11"], ["R7", 873, 18.7, [["pad", 0.0], ["pad", 2.5], ["slot", 3.75], ["pad", 5.0]], "X22"], ["R8", 960, 19.0, [["pad", 0.0], ["pad", 5.0]], "X10"], ["R9", 1050, 19.1, [["pad", 0.0], ["pad", 5.0], ["pad", 10.0]], "X12"]]/* end groups */;
 function mark(id,tag,attributes,name) {
   const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
   for (const [k,v] of Object.entries(attributes)) el.setAttribute(k,v);
@@ -51,7 +61,15 @@ function mark(id,tag,attributes,name) {
   el.append(title);
   document.getElementById(id).append(el);
 }
-for (const [name,start,step,features] of groups) {
+for (const [name,start,step,features,board] of groups) {
+  const mid=start+step*features[features.length-1][1]/5;
+  const leftSide=name.startsWith('L');
+  const topEdge=name==='T';
+  const x=topEdge ? mid : leftSide ? 321 : 866;
+  const y=topEdge ? 32 : mid+8;
+  if (!topEdge) mark('labels','line',{x1:leftSide?332:855,x2:leftSide?440-.069*mid:821-.017*mid,y1:y-8,y2:y-8},name);
+  mark('labels','text',{x,y,'text-anchor':topEdge?'middle':leftSide?'end':'start'},name);
+  document.querySelector('#labels text:last-child').append(name+' / '+board);
   for (const [type,offset] of features) {
     const pos=start+step*offset/2.5;
     const left=name.startsWith('L');

@@ -1,3 +1,13 @@
+internet-coffee-machine-guide (0.2) trixie; urgency=medium
+
+  * Identify the HW07 controller and document the mains isolation hazard.
+  * Map all 18 connectors and label the drawing and photo overlay.
+  * Describe transactional management using the NETCONF candidate
+    datastore and commit, with planned simulator tests.
+  * Link to the original circuit notes and component data sheets.
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Mon, 28 Dec 2026 17:31:50 +0100
+
 internet-coffee-machine-guide (0.1) trixie; urgency=medium
 
   * Introduce the Siemens EQ.6 series 300 project and the planned

@@ -29,6 +29,12 @@ rows = [
     ('R8', 133, 'o.o'),
     ('R9', 144.75, 'o.o.o'),
 ]
+# PCB silkscreen in component-side order. The last left label is obscured.
+labels = {
+    'T': 'X15', 'L1': 'X2', 'L2': 'X19', 'L3': 'X9', 'L4': 'X14', 'L5': 'X21?',
+    'R1': 'X5 + X1', 'R2': 'X16', 'R3': 'X4', 'R4': 'X6', 'R5': 'X8',
+    'R6': 'X11', 'R7': 'X22', 'R8': 'X10', 'R9': 'X12',
+}
 # Larger holes use the same local axes as the pads, relative to row start.
 holes = {'T': [(11,4.5,3.2)], 'R9': [(2.5,3.75,2.6),(7.5,3.75,2.6)]}
 def features(pattern):
@@ -73,7 +79,7 @@ def start(title,subtitle,num):
     text(14,24,subtitle,3.3)
     path('M14 29 H196 M14 274 H196',width=.15)
     text(14,281,'Siemens EQ.6 series 300    /    7 October 2026 photographs    /    Fit check only',2.85)
-    text(196,281,f'02     •     {num} / 2',2.85,True,'end')
+    text(196,281,f'03     •     {num} / 2',2.85,True,'end')
 
 def sheet1():
     start('Control board   /   Edge contacts','Component side   ·   A4 at 100%   ·   Estimated dimensions in mm',1)
@@ -134,15 +140,15 @@ def sheet2():
         for i,name in enumerate(names):
             y=52+i*26
             offset,pattern=by_name[name]
-            text(x,y,name,3.5,True)
-            text(x+12,y,f'Offset {offset:g}',2.85)
-            text(x+79,y,f'Pads  {pattern.count("o")}    Keys  {pattern.count("|")}',2.85,False,'end')
+            text(x,y,f"{name}  /  {labels[name]}",3.1,True)
+            text(x+27,y,f'Offset {offset:g}',2.85)
+            text(x+79,y,f'Pads  {pattern.count("o")}    Keys  {pattern.count("|")}',2.65,False,'end')
             row(name,pattern,f'translate({x+4} {y+3}) scale(3)',True)
-    text(108,235,'Reading R8 and R9',3.3,True)
-    text(108,241,'Every second site carries a pad.',3)
-    text(108,246,'The resulting spacing is 5 mm.',3)
-    text(108,251,'R9 also has two larger holes.',3)
-    text(14,261,'Labels identify physical groups only. Pad holes and key dimensions are estimates from the component side.',2.85)
+    text(108,235,'Reading the markings',3.3,True)
+    text(108,241,'R1 starts with X5 (2 pads), then a gap',3)
+    text(108,246,'and X1 (6 pads). Check L5 on the PCB.',3)
+    text(108,251,'X13 and X17 are separate, off this map.',3)
+    text(14,261,'L and R identify physical groups. X numbers refer to the board markings. A question mark means the label is uncertain.',2.85)
     text(14,267,'Pitch reference   Lumberg 3510, p. 3   ·   RAST 2.5 is a possible match. The connector type is unconfirmed.',2.85)
 
 drawing=[]
@@ -162,7 +168,7 @@ print(sum(p.count('o') for _,_,p in rows),'pads,',sum(p.count('|') for _,_,p in 
 photo_rows = [(675,16.3), (103,15), (173,15.6), (244,16.1), (381,16.4),
               (445,16.5), (95,15.6), (262,16.2), (361,16.6), (443,16.8),
               (565,17.3), (771,18.2), (873,18.7), (960,19.0), (1050,19.1)]
-data = [[name,origin,step,list(features(pattern))]
+data = [[name,origin,step,list(features(pattern)),labels[name]]
         for (name,_,pattern),(origin,step) in zip(rows,photo_rows,strict=True)]
 html = root/'board-outline.html'
 before,rest = html.read_text().split('/* begin groups */')
