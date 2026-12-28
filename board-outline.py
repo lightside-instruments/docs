@@ -9,34 +9,29 @@ from tempfile import TemporaryDirectory
 root = Path(__file__).resolve().parent
 pitch, pad, length, bore = 2.5, 1.5, 6.0, 0.9
 slot, depth = 0.70, 5.3
-# Physical groups, not electrical pin numbers. Top runs left to right.
-# Sides run top to bottom. A dot is an unused site, | a cut after the site.
-# Offsets are the first pad centres from the left or top datum.
-rows = [
-    ('T', 40.0, 'ooo|o'),
-    ('L1', 8.75, 'o|oo'),
-    ('L2', 20, 'ooo'),
-    ('L3', 31.25, 'o.ooo|.o'),
-    ('L4', 52.5, 'oo'),
-    ('L5', 62, 'o|o'),
-    ('R1', 5.5, 'o|o.oo|oooo'),
-    ('R2', 32.5, 'ooo|o'),
-    ('R3', 47.5, 'o|oo'),
-    ('R4', 60, 'oooo|o'),
-    ('R5', 78, 'o|oo'),
-    ('R6', 107.25, 'oooo'),
-    ('R7', 121.25, 'oo|o'),
-    ('R8', 133, 'o.o'),
-    ('R9', 144.75, 'o.o.o'),
-]
-# PCB silkscreen in component-side order. The last left label is obscured.
-labels = {
-    'T': 'X15', 'L1': 'X2', 'L2': 'X19', 'L3': 'X9', 'L4': 'X14', 'L5': 'X21?',
-    'R1': 'X5 + X1', 'R2': 'X16', 'R3': 'X4', 'R4': 'X6', 'R5': 'X8',
-    'R6': 'X11', 'R7': 'X22', 'R8': 'X10', 'R9': 'X12',
+# Connector: edge, first pad offset (mm), pattern, photo origin and pitch (px).
+# X15 runs left to right. Side connectors run top to bottom.
+# A dot is an unused site and | marks a key slot after the preceding site.
+connectors = {
+    'X15':  ('top',   40,    'ooo|o',    675, 16.3),
+    'X2':   ('left',   8.75, 'o|oo',     103, 15),
+    'X19':  ('left',  20,    'ooo',      173, 15.6),
+    'X9':   ('left',  31.25, 'o.ooo|.o', 244, 16.1),
+    'X14':  ('left',  52.5,  'oo',       381, 16.4),
+    'X21?': ('left',  62,    'o|o',      445, 16.5),
+    'X5':   ('right',  5.5,  'o|o',       95, 15.6),
+    'X1':   ('right', 13,    'oo|oooo',  141.8, 15.6),
+    'X16':  ('right', 32.5,  'ooo|o',    262, 16.2),
+    'X4':   ('right', 47.5,  'o|oo',     361, 16.6),
+    'X6':   ('right', 60,    'oooo|o',   443, 16.8),
+    'X8':   ('right', 78,    'o|oo',     565, 17.3),
+    'X11':  ('right',107.25, 'oooo',     771, 18.2),
+    'X22':  ('right',121.25, 'oo|o',     873, 18.7),
+    'X10':  ('right',133,    'o.o',      960, 19.0),
+    'X12':  ('right',144.75, 'o.o.o',   1050, 19.1),
 }
 # Larger holes use the same local axes as the pads, relative to row start.
-holes = {'T': [(11,4.5,3.2)], 'R9': [(2.5,3.75,2.6),(7.5,3.75,2.6)]}
+holes = {'X15': [(11,4.5,3.2)], 'X12': [(2.5,3.75,2.6),(7.5,3.75,2.6)]}
 def features(pattern):
     n = 0
     for symbol in pattern:
@@ -91,17 +86,17 @@ def sheet1():
     V117 H54.7 V119.3 H60 V128.5 H54.7 V132 H60 V139 H54.7 V141.2 H53 V143.3
     H60 V155.6 H56 V157 H60 V173 M0 154 V156 M19 186 H25''')
     path('M5 67 H10.3 V68 H0 V154 M0 156 V186 H19 M25 186 H60 V173','1.4 .9')
-    for name,y,pattern in rows:
+    for name,(edge,y,pattern,_,_) in connectors.items():
         mid=y+(len(pattern.replace('|',''))-1)*pitch/2
-        if name=='T':
+        if edge=='top':
             tr=f'translate({y} 0)'
             text(mid,-2.4,name,2.8,True,'middle')
-        elif name.startswith('R'):
+        elif edge=='right':
             tr=f'translate(60 {y}) rotate(90)'
             text(63,mid+1,name,2.8,True)
         else:
             tr=f'translate(5 {y}) matrix(0 1 1 0 0 0)'
-            text(1,mid+1,name,2.8,True,'end')
+            text(2,mid+1,name,2.8,True,'end')
         row(name,pattern,tr)
     path('M-8 0 H-15 M-8 186 H-15 M-13 0 V186 M0 190 V197 M60 190 V197 M0 195 H60',width=.15)
     drawing.append('<g transform="translate(-15 93) rotate(-90)">')
@@ -130,25 +125,21 @@ def sheet1():
     text(14,264,'Reference photo   20261007_131825.jpg    •    No measured scale was available.',3)
 
 def sheet2():
-    start('Contact map   /   Key positions','Each group is enlarged 3×. Read T from left to right and both sides from top to bottom.',2)
+    start('Contact map   /   Key positions','Each connector is enlarged 3×. Read X15 from left to right and both sides from top to bottom.',2)
     text(14,37,'Each small drawing starts at the board edge. Metal extends inward. A narrow cut marks a key.',3.1)
-    text(14,43,'The offset locates the first pad centre in mm from the top edge (T uses the leftmost board edge).',3.1)
-    # Group order keeps the two sides in separate columns where possible.
-    by_name={n:(y,p) for n,y,p in rows}
-    for col,names in enumerate([['T','L1','L2','L3','L4','L5','R8','R9'],['R1','R2','R3','R4','R5','R6','R7']]):
+    text(14,43,'The offset locates the first pad centre in mm from the top edge (X15 uses the leftmost board edge).',3.1)
+    columns = [['X15','X2','X19','X9','X14','X21?','X10','X12'],
+               ['X5','X1','X16','X4','X6','X8','X11','X22']]
+    for col,names in enumerate(columns):
         x=15+col*93
         for i,name in enumerate(names):
             y=52+i*26
-            offset,pattern=by_name[name]
-            text(x,y,f"{name}  /  {labels[name]}",3.1,True)
-            text(x+27,y,f'Offset {offset:g}',2.85)
+            _,offset,pattern,_,_=connectors[name]
+            text(x,y,name,3.1,True)
+            text(x+15,y,f'Offset {offset:g}',2.85)
             text(x+79,y,f'Pads  {pattern.count("o")}    Keys  {pattern.count("|")}',2.65,False,'end')
             row(name,pattern,f'translate({x+4} {y+3}) scale(3)',True)
-    text(108,235,'Reading the markings',3.3,True)
-    text(108,241,'R1 starts with X5 (2 pads), then a gap',3)
-    text(108,246,'and X1 (6 pads). Check L5 on the PCB.',3)
-    text(108,251,'X13 and X17 are separate, off this map.',3)
-    text(14,261,'L and R identify physical groups. X numbers refer to the board markings. A question mark means the label is uncertain.',2.85)
+    text(14,261,'One unused position separates X5 and X1. X21 is provisional. The separate X13 plug and X17 tab are omitted.',2.85)
     text(14,267,'Pitch reference   Lumberg 3510, p. 3   ·   RAST 2.5 is a possible match. The connector type is unconfirmed.',2.85)
 
 drawing=[]
@@ -162,14 +153,11 @@ with TemporaryDirectory() as tmp:
         run(['inkscape',src,f'--export-filename={pdf}'],check=True)
         pages.append(pdf)
     run(['pdfunite',*pages,root/'board-outline.pdf'],check=True)
-print(sum(p.count('o') for _,_,p in rows),'pads,',sum(p.count('|') for _,_,p in rows),'keys')
+patterns = [item[2] for item in connectors.values()]
+print(sum(p.count('o') for p in patterns),'pads,',sum(p.count('|') for p in patterns),'keys')
 
-# Local pixel origins and pitches measured on the 1125 x 1500 overview.
-photo_rows = [(675,16.3), (103,15), (173,15.6), (244,16.1), (381,16.4),
-              (445,16.5), (95,15.6), (262,16.2), (361,16.6), (443,16.8),
-              (565,17.3), (771,18.2), (873,18.7), (960,19.0), (1050,19.1)]
-data = [[name,origin,step,list(features(pattern)),labels[name]]
-        for (name,_,pattern),(origin,step) in zip(rows,photo_rows,strict=True)]
+data = [[name,edge,origin,step,list(features(pattern))]
+        for name,(edge,_,pattern,origin,step) in connectors.items()]
 html = root/'board-outline.html'
 before,rest = html.read_text().split('/* begin groups */')
 _,after = rest.split('/* end groups */')

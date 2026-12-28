@@ -1,3 +1,12 @@
+internet-coffee-machine-guide (0.3) trixie; urgency=medium
+
+  * Use the PCB's X designations directly in the wiring table, contact
+    map, photo overlay and drawing generator.
+  * Show X5 and X1 separately and retain the provisional X21 marking.
+    Preserve the positions of all 54 pads and 11 keying slots.
+
+ -- Vladimir Vassilev <vladimir@lightside-instruments.com>  Mon, 28 Dec 2026 17:48:03 +0100
+
 internet-coffee-machine-guide (0.2) trixie; urgency=medium
 
   * Identify the HW07 controller and document the mains isolation hazard.

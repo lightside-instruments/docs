@@ -49,7 +49,7 @@ To reuse the original wiring harness, we need to match the outline of the Siemen
 
 We started with the component-side photograph taken on 7 October 2026. The heatsink and the connectors hide part of the perimeter. We used dashed lines for those sections in the [PCB outline drawing](board-outline.pdf).
 
-Open the [interactive overlay](board-outline.html) and toggle the labels to match each contact group to the board markings. We identified **54 metallized contact pads, 11 fine keying slots and three larger holes** on the component side.
+Open the [interactive overlay](board-outline.html) and toggle the labels to match each connector to the board markings. We identified **54 metallized contact pads, 11 fine keying slots and three larger holes** on the component side.
 
 #### Matching the edge connectors
 
@@ -73,8 +73,8 @@ The pattern is consistent with RAST 2.5. See the example PCB layout on [page 3 o
 #### Checking the fit
 
 1. Print page 1 of the [drawing](board-outline.pdf) on A4 at 100% scale. Check that the reference line measures 50 mm.
-2. Align the top and right edges of the original board with the printout. Compare the connector groups and the step beside the heatsink.
-3. Use the 3× views on page 2 to check the pad and slot pattern. The group labels refer to the drawing. X12 is group R9.
+2. Align the top and right edges of the original board with the printout. Compare the connectors and the step beside the heatsink.
+3. Use the 3× views on page 2 to check the pad and slot pattern.
 
 The 50 mm line checks the printer scale only. For a second check near the top of the board, locate the Renesas processor. Its [52-pin package](https://www.renesas.com/en/document/dst/r8c24-r8c25-group-datasheet?r=1053561#page=53) has 13 leads on each side. At 0.65 mm pitch, the first and last lead centres on one side span 12 × 0.65 = **7.8 mm**. Compare that span on the original photograph with the local pad spacing. Perspective makes the scale vary along the board.
 
@@ -82,32 +82,32 @@ Before fabrication, measure the original PCB, check the solder side and verify t
 
 ### Reading the wiring diagram
 
-The letters L and R in our drawing mean left and right as seen from the component side. Siemens uses X numbers on the PCB. Start at the upper right. **R1 spans two connectors.** The first two pads belong to X5. Skip one empty position and the next six pads belong to X1. Counting them as a single eight-pin plug would shift the display connections.
+Use the X numbers printed on the component side. At the upper right, **X5** has two pads. Skip one empty position to reach the six pads of **X1**.
 
 Read the top edge from left to right and each side from top to bottom. The counts refer to visible metal contacts, including contacts that may be unused. The functions come from the [HW06/HW07 external wiring diagram](https://de.scribd.com/document/875482810/Schaltungsunterlagen-EQ6-Serie-CH05) and still need confirmation on our machine.
 
-| Drawing | PCB | Contacts | Connection and reported function |
-| --- | --- | ---: | --- |
-| T | X15 | 4 | Programming interface |
-| L1 | X2 | 3 | Service interface |
-| L2 | X19 | 3 | External supply for programming |
-| L3 | X9 | 5 | Brew group drive motor, service door switch and drip tray presence switch |
-| L4 | X14 | 2 | Coffee outlet lighting |
-| L5 | X21? | 2 | Microswitch for ground coffee detection |
-| R1, upper | X5 | 2 | On/off pushbutton |
-| R1, lower | X1 | 6 | Front panel controls and display |
-| R2 | X16 | 4 | Ceramic valve motor and valve position feedback |
-| R3 | X4 | 3 | Upper and lower brew group position switches |
-| R4 | X6 | 5 | Water temperature sensors at two points on the flow-through heater |
-| R5 | X8 | 3 | Flowmeter for water volume |
-| R6 | X11 | 4 | Two reed switches for an empty or missing water tank |
-| R7 | X22 | 3 | Capacitive drip tray level sensor |
-| R8 | X10 | 2 | Water pump |
-| R9 | X12 | 3 | Grinder motor |
-| Bottom plug | X13 | 4 | Mains input and flow-through heater |
-| Bottom tab | X17 | 1 | Protective earth (PE) |
+| Connector | Contacts | Connection and reported function |
+| --- | ---: | --- |
+| X15 | 4 | Programming interface |
+| X2 | 3 | Service interface |
+| X19 | 3 | External supply for programming |
+| X9 | 5 | Brew group drive motor, service door switch and drip tray presence switch |
+| X14 | 2 | Coffee outlet lighting |
+| X21? | 2 | Microswitch for ground coffee detection |
+| X5 | 2 | On/off pushbutton |
+| X1 | 6 | Front panel controls and display |
+| X16 | 4 | Ceramic valve motor and valve position feedback |
+| X4 | 3 | Upper and lower brew group position switches |
+| X6 | 5 | Water temperature sensors at two points on the flow-through heater |
+| X8 | 3 | Flowmeter for water volume |
+| X11 | 4 | Two reed switches for an empty or missing water tank |
+| X22 | 3 | Capacitive drip tray level sensor |
+| X10 | 2 | Water pump |
+| X12 | 3 | Grinder motor |
+| X13 | 4 | Mains input and flow-through heater |
+| X17 | 1 | Protective earth (PE) |
 
-The 16 edge connectors account for **54 pads**. X13 and X17 are separate from the edge contacts. The marking at L5 is partly hidden, so X21 is provisional. See [page 2 of the contact map](board-outline.pdf#page=2) for the keying slots. The [HW07 comparison](https://saeco-support-forum.de/threads/schaltungsunterlagen-siemens-eq6-serie.61487/#post-397093) and [X10 wiring correction](https://saeco-support-forum.de/threads/schaltungsunterlagen-siemens-eq6-serie.61487/#post-431251) explain which revisions apply.
+The 16 edge connectors account for **54 pads**. At the bottom, X17 is the single tab beside the four-contact X13 plug. The marking beside the heatsink is partly hidden, so X21 is provisional. See [page 2 of the contact map](board-outline.pdf#page=2) for the keying slots. The [HW07 comparison](https://saeco-support-forum.de/threads/schaltungsunterlagen-siemens-eq6-serie.61487/#post-397093) and [X10 wiring correction](https://saeco-support-forum.de/threads/schaltungsunterlagen-siemens-eq6-serie.61487/#post-431251) explain which revisions apply.
 
 **Two connections monitor the drip tray.** X9 reports whether the tray is fitted. X22 senses its fill level. An empty tray can still be present. Similarly, X9 drives the brew group while X4 reports its position.
 
