@@ -9,7 +9,7 @@ Manage a Siemens EQ.6 series 300 over NETCONF using a Raspberry Pi Zero and a YA
 | Component | Quantity |
 | --- | --- |
 | Siemens EQ.6 series 300 | 1 |
-| Replacement control board for the EQ.6 series 300 (planned) | 1 |
+| [coffeemachine4pi](https://github.com/lightside-instruments/ice4pi/tree/coffeemachine4pi) replacement control board (in development) | 1 |
 | Raspberry Pi Zero | 1 |
 
 ### Software
@@ -79,6 +79,14 @@ The pattern is consistent with RAST 2.5. See the example PCB layout on [page 3 o
 The 50 mm line checks the printer scale only. For a second check near the top of the board, locate the Renesas processor. Its [52-pin package](https://www.renesas.com/en/document/dst/r8c24-r8c25-group-datasheet?r=1053561#page=53) has 13 leads on each side. At 0.65 mm pitch, the first and last lead centres on one side span 12 × 0.65 = **7.8 mm**. Compare that span on the original photograph with the local pad spacing. Perspective makes the scale vary along the board.
 
 Before fabrication, measure the original PCB, check the solder side and verify the hole and slot dimensions. The [drawing generator](board-outline.py) contains the dimensions and contact patterns used for this first fit check.
+
+#### The replacement board
+
+We used the estimated dimensions to lay out [coffeemachine4pi-0.1 in KiCad](https://github.com/lightside-instruments/ice4pi/tree/coffeemachine4pi). The board is rotated 90° clockwise from the photograph above. Look for X15 on the right edge and the Raspberry Pi Zero outline beside it.
+
+[![3D view of coffeemachine4pi-0.1 showing the edge contacts and Raspberry Pi Zero outline](images/coffeemachine4pi-0.1.png)](models/coffeemachine4pi-0.1.glb)
+
+[Download the 3D model (GLB)](models/coffeemachine4pi-0.1.glb) to inspect the slots and the header on the underside. This revision is for mechanical fit checks only. The harness connections are unwired. Do not power the board.
 
 ### Reading the wiring diagram
 
