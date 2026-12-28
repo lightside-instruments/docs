@@ -1,0 +1,6 @@
+# Full-resolution camera originals stay local.
+/photos/
+
+# Local print copies and superseded drawing.
+/internet-coffee-machine-guide.pdf
+/board-outline-v1.pdf

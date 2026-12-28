@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siemens EQ.6 series 300 · PCB outline</title>
+<style>
+body{margin:0 auto;padding:1rem;max-width:900px;background:#12202b;color:#f6fafb;font:16px/1.5 system-ui}
+h1{font-size:1.45rem;margin:0}p{margin:.5rem 0}a{color:#89e6ff}
+.controls{position:sticky;top:0;z-index:1;background:#12202b;padding:.6rem 0;display:flex;gap:1.3rem;flex-wrap:wrap}
+label{cursor:pointer}input{accent-color:#29f2ed}
+figure{margin:0;position:relative;background:#233746;aspect-ratio:3/4}
+img,svg{position:absolute;width:100%;height:100%;inset:0}
+path{fill:none;stroke:#13ffec;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 2px #000)}
+#inferred{stroke:#ffbf43;stroke-dasharray:12 8}
+</style>
+<h1>Siemens EQ.6 series 300 · PCB outline</h1>
+<p>Component side, 7 October 2026. <b style="color:#13ffec">Solid cyan</b> follows visible edges.
+<b style="color:#ffbf43">Dashed amber</b> estimates the perimeter behind components. <a href="board-outline.pdf">Printable outline and 3× details</a></p>
+<div class="controls">
+<label><input type="checkbox" checked onchange="document.querySelector('img').style.opacity=+this.checked"> Photo</label>
+<label><input type="checkbox" checked onchange="document.querySelector('#edge').style.opacity=+this.checked"> Outline</label>
+<label><input type="checkbox" checked onchange="document.querySelector('#inferred').style.opacity=+this.checked"> Estimated edges</label>
+<label><input type="checkbox" checked onchange="document.querySelector('#pads').style.opacity=+this.checked"> Pads</label>
+<label><input type="checkbox" checked onchange="for (const g of document.querySelectorAll('#keys,#holes')) g.style.opacity=+this.checked"> Slots and holes</label>
+</div>
+<figure>
+<img src="images/20261007_131825.png" alt="Original Siemens control board with its heatsink on the left">
+<svg viewBox="0 0 1125 1500" role="img" aria-label="Approximate board perimeter in photograph coordinates">
+<g id="edge"><path d="M419 478 L422 432 461 433 462 410 425 409 427 372 464 373 465 349 429 348 434 250 471 251 472 220 437 218 440 161 477 162 478 148 442 147 446 93 480 94 484 51 775 61 774 85 809 86
+L807 234 773 233 772 256 806 257 805 331 770 330 769 347 805 348 804 413 767 412 767 428 804 429 802 532 767 531 766 549 802 550
+L797 841 759 840 759 858 796 859 795 927 757 926 756 954 794 955 794 1006 754 1005 754 1023 739 1023 739 1039 793 1040 792 1135 760 1134 760 1146 790 1147 787 1276"/>
+<path d="M327 1136 L326 1151 M459 1370 L507 1372"/>
+<path id="inferred" d="M419 478 L418 485 382 484 327 1136 M326 1151 L306 1364 459 1370 M507 1372 L785 1382 787 1276"/>
+</g>
+<g id="pads" fill="#00549044" stroke="#005490" stroke-width="1.7"></g>
+<g id="keys" fill="#ff3781" stroke="#25101d" stroke-width="0.8"></g>
+<g id="holes" fill="none" stroke="#ff3781" stroke-width="2.3">
+<circle cx="749" cy="89" r="10.5"/><circle cx="764" cy="1069" r="10"/><circle cx="763" cy="1107" r="10"/>
+</g>
+</svg>
+</figure>
+<p>Photo perspective is preserved. The heatsink and connector bodies project beyond the PCB. Small keying slots, corner radii and holes need separate measurements. This trace has no millimetre scale.</p>
+<p><a href="images/20261007_130528.png">Cable connections before removal</a></p>
+<script>
+const groups = /* begin groups */[["T", 675, 16.3, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]]], ["L1", 103, 15, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["L2", 173, 15.6, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0]]], ["L3", 244, 16.1, [["pad", 0.0], ["pad", 5.0], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 15.0]]], ["L4", 381, 16.4, [["pad", 0.0], ["pad", 2.5]]], ["L5", 445, 16.5, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5]]], ["R1", 95, 15.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 7.5], ["pad", 10.0], ["slot", 11.25], ["pad", 12.5], ["pad", 15.0], ["pad", 17.5], ["pad", 20.0]]], ["R2", 262, 16.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["slot", 6.25], ["pad", 7.5]]], ["R3", 361, 16.6, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["R4", 443, 16.8, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5], ["slot", 8.75], ["pad", 10.0]]], ["R5", 565, 17.3, [["pad", 0.0], ["slot", 1.25], ["pad", 2.5], ["pad", 5.0]]], ["R6", 771, 18.2, [["pad", 0.0], ["pad", 2.5], ["pad", 5.0], ["pad", 7.5]]], ["R7", 873, 18.7, [["pad", 0.0], ["pad", 2.5], ["slot", 3.75], ["pad", 5.0]]], ["R8", 960, 19.0, [["pad", 0.0], ["pad", 5.0]]], ["R9", 1050, 19.1, [["pad", 0.0], ["pad", 5.0], ["pad", 10.0]]]]/* end groups */;
+function mark(id,tag,attributes,name) {
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [k,v] of Object.entries(attributes)) el.setAttribute(k,v);
+  const title=document.createElementNS(el.namespaceURI,'title');
+  title.textContent=name;
+  el.append(title);
+  document.getElementById(id).append(el);
+}
+for (const [name,start,step,features] of groups) {
+  for (const [type,offset] of features) {
+    const pos=start+step*offset/2.5;
+    const left=name.startsWith('L');
+    const edge=left ? 452-.069*pos : 810.5-.017*pos;
+    const transform=name==='T' ? `translate(${pos} ${51+.034*(pos-484)}) rotate(2)`
+      : `translate(${edge} ${pos}) rotate(${left ? -88 : 92})`;
+    const unit=step/2.5;
+    const inward=name==='T' ? 6.1 : 6.5+.00116*(pos-60);
+    if (type==='pad') {
+      mark('pads','rect',{transform,x:-.75*unit,y:1,width:1.5*unit,height:6*inward},name);
+      mark('holes','circle',{transform,cx:0,cy:5.35*inward,r:.45*unit},name);
+    } else {
+      mark('keys','rect',{transform,x:-.35*unit,y:0,width:.7*unit,height:5.3*inward},name);
+    }
+  }
+}
+</script>
+</html>
