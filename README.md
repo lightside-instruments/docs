@@ -2,7 +2,7 @@
 
 **5 V non-isolated DC/DC step-down module**
 
-Lightside Instruments AS · Hardware 1.4 · Revision 0.1 · 30 December 2026
+Lightside Instruments AS · Hardware 1.4 · Revision 0.2 · 30 December 2026
 
 ## Features
 
@@ -32,7 +32,7 @@ The powermod-tps54260 is an open-board regulator module for carrier PCB integrat
 
 ## Pin Assignment Tables
 
-Use the terminal identifiers shown in the module underside and carrier top-view drawings.
+Underside markings **J1 (input)** and **J2 (output)** correspond to **A1–A14** and **B1–B14**, respectively.
 
 | Input group | Function | Output group | Function |
 | --- | --- | --- | --- |
@@ -66,6 +66,11 @@ All dimensions are in millimetres. The module height is **5.60 mm**, as shown in
 The module underside view looks directly at the terminals. The carrier top view looks down onto the PCB before the module is placed. The drawings show the same terminal identifiers and are mirrored left to right.
 
 The drawn lands are **2.58 × 1.00 mm** nominal. Each column has seven centers at **2.00 mm** pitch. In the carrier top view, the X centers from the left body edge are **1.915, 6.085, 20.915, and 25.085 mm**. Y centers from the top body edge are **3, 5, 7, 9, 11, 13, and 15 mm**. This nominal carrier pattern aligns to the module terminal geometry. Verify pad overlap and seating against the actual terminal construction before releasing a carrier footprint.
+
+## Module photographs
+
+![Populated side](powermod-top.jpg)
+![LGA terminal side (J1 input, J2 output)](powermod-underside.jpg)
 
 <div class="page-break"></div>
 

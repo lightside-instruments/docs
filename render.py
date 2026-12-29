@@ -10,7 +10,7 @@ css = """
 @page {
  size: A4; margin: 16mm 17mm 16mm;
  @top-right { content: 'powermod-tps54260'; font: 8pt 'DejaVu Sans'; color: #282627; }
- @bottom-left { content: 'Lightside Instruments AS  /  powermod-tps54260  /  Revision 0.1'; font: 8pt 'DejaVu Sans'; }
+ @bottom-left { content: 'Lightside Instruments AS  /  powermod-tps54260  /  Revision 0.2'; font: 8pt 'DejaVu Sans'; }
  @bottom-right { content: counter(page); font: 12pt 'DejaVu Sans'; }
 }
 @page :first { @top-right { content: none; } }
@@ -37,6 +37,11 @@ table:nth-of-type(2) td:first-child { width: 17%; }
 figure { margin: 6pt 0; break-inside: avoid; }
 figure img { display: block; width: 100%; }
 figure:first-of-type img { max-width: 86%; margin: 0 auto; }
+.module-photos { display: flex; justify-content: center; gap: 5mm; break-inside: avoid; }
+.module-photos figure { width: 76mm; margin: 3pt 0; text-align: center; }
+.module-photos .photo-frame { position: relative; height: 44mm; overflow: hidden; }
+.module-photos .photo-frame img { position: absolute; width: 180mm; max-width: none; height: auto; left: -49mm; top: -55mm; }
+.module-photos figcaption { margin-top: 3pt; }
 .page-break { break-before: page; }
 ul { padding-left: 1.3em; margin: 4pt 0 6pt; list-style: square; }
 li { margin-bottom: 2pt; }
@@ -81,9 +86,18 @@ for source in [folder / 'README.md']:
         elif lines[0].startswith('## '):
             blocks.append(f'<h2>{inline(lines[0][3:])}</h2>')
         elif lines[0].startswith('!['):
-            match = re.fullmatch(r'!\[([^]]+)\]\(([^)]+)\)', lines[0])
-            alt, src = map(escape, match.groups())
-            blocks.append(f'<figure><img src="{src}" alt="{alt}"></figure>')
+            figures = []
+            for line in lines:
+                match = re.fullmatch(r'!\[([^]]+)\]\(([^)]+)\)', line)
+                alt, src = map(escape, match.groups())
+                img = f'<img src="{src}" alt="{alt}">'
+                if len(lines) > 1:
+                    img = f'<div class="photo-frame">{img}</div><figcaption>{alt}</figcaption>'
+                figures.append(f'<figure>{img}</figure>')
+            if len(figures) > 1:
+                blocks.append('<div class="module-photos">' + ''.join(figures) + '</div>')
+            else:
+                blocks.extend(figures)
         elif lines[0].startswith('<div class="page-break">'):
             page_breaks += 1
             blocks.append('<div class="page-break"></div>' if page_breaks == 1 else '<section class="page-break final-page">')
